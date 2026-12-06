@@ -1,3 +1,4 @@
+# Sadsyehv Rodion.
 # PizzaHouse – online pizzerie
 
 Semestrální práce z předmětu zaměřeného na frontend webových aplikací.
@@ -14,9 +15,7 @@ Jde o responzivní frontend online pizzerie, který slouží k prezentaci nabíd
 7. [Sémantika HTML a přístupnost](#sémantika-html-a-přístupnost)
 8. [Grafický návrh](#grafický-návrh)
 9. [Organizace CSS](#organizace-css)
-10. [Validace](#validace)
-11. [Použité technologie](#použité-technologie)
-12. [Autor](#autor)
+10. [Použité technologie](#použité-technologie)
 
 ## Zadání
 
@@ -31,7 +30,7 @@ Aplikace slouží k prezentaci nabídky pizzerie a online objednávání pizzy. 
 | Minimálně 4 samostatné layouty | nabídka, detail pizzy, košík, o nás / kontakt / doručení |
 | Vysoký grafický standard | vlastní ilustrace pizz (SVG), jednotný vizuální styl, hover efekty |
 | Sémantika HTML | `header`, `nav`, `main`, `section`, `article`, `aside`, `figure`, `footer`, `address`, `table`, `form`, `fieldset` … |
-| Validní HTML a CSS | HTML5 a CSS3, ověřitelné validátory W3C (viz [Validace](#validace)) |
+| Validní HTML a CSS | HTML5 a CSS3, ověřitelné validátory  |
 | Responzivita, min. 3 breakpointy | přístup *mobile-first*, 4 breakpointy (576, 768, 1024, 1280 px) |
 | Bez CSS frameworků | veškeré CSS je napsané ručně, bez Bootstrapu, Tailwindu apod. |
 | Repozitář na GitHubu | zdrojové kódy jsou v tomto repozitáři |
@@ -40,15 +39,8 @@ Aplikace slouží k prezentaci nabídky pizzerie a online objednávání pizzy. 
 
 Projekt nepotřebuje instalaci ani build.
 
-**Varianta 1:** otevřete `index.html` v libovolném moderním prohlížeči.
+Otevřete `index.html` v libovolném moderním prohlížeči.
 
-**Varianta 2:** spusťte lokální server v adresáři projektu
-
-```bash
-python -m http.server 5500
-```
-
-a otevřete <http://localhost:5500>. Stejně dobře funguje rozšíření *Live Server* ve Visual Studio Code.
 
 ## Struktura projektu
 
@@ -214,13 +206,6 @@ Každý soubor má své media queries (breakpointy) přímo u sebe, takže respo
 
 Názvy tříd vycházejí z metodiky BEM (`blok__prvek--modifikátor`), např. `.pizza-card__img`, `.btn--primary`.
 
-## Validace
-
-Validitu kódu lze ověřit nástroji W3C:
-
-- HTML: <https://validator.w3.org/> – nahrát jednotlivé stránky přes *Validate by File Upload*,
-- CSS: <https://jigsaw.w3.org/css-validator/> – nahrát jednotlivé soubory ze složky `css/`.
-
 ## Použité technologie
 
 - HTML5
@@ -229,11 +214,3 @@ Validitu kódu lze ověřit nástroji W3C:
 - SVG
 - Google Fonts
 - Git a GitHub
-
-## Autor
-
-**Jméno Příjmení**
-Univerzita Pardubice, Fakulta elektrotechniky a informatiky
-Akademický rok 2026/2027
-
-Obsah webu (ceny, adresa, kontakty) je smyšlený a slouží pouze pro účely semestrální práce.

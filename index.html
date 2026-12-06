@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PizzaHouse – Nabídka pizzy s rozvozem až domů</title>
+  <meta name="description" content="PizzaHouse – pravá neapolská pizza z pece na dřevo. Prohlédněte si nabídku, upravte ingredience a objednejte online s rozvozem až domů.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <!-- písma z Google Fonts: Inter (text) a Playfair Display (nadpisy) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;display=swap">
+  <!-- vlastní styly: společné + styly konkrétní stránky -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <!-- defer = skript se spustí až po načtení HTML -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- odkaz pro ovládání klávesnicí, viditelný jen po stisku Tab -->
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+  <!-- ===== HLAVIČKA ===== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="" width="40" height="40">
+        <span>Pizza<em>House</em></span>
+      </a>
+      <nav class="main-nav" aria-label="Hlavní navigace">
+        <ul>
+          <li><a href="index.html" aria-current="page">Nabídka</a></li>
+          <li><a href="o-nas.html">O nás</a></li>
+          <li><a href="o-nas.html#doruceni">Doručení</a></li>
+          <li><a href="o-nas.html#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+      <!-- počet kusů v košíku doplní JS -->
+      <a class="cart-link" href="kosik.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2M10 21h.01M17 21h.01"/></svg>
+        Košík <span class="cart-link__count"><span data-cart-count>0</span><span class="visually-hidden"> ks</span></span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===== HLAVNÍ OBSAH ===== -->
+  <main id="obsah">
+    <!-- úvodní sekce -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <span class="eyebrow">Pec na dřevo · 485 °C</span>
+          <h1 id="hero-title">Pravá neapolská pizza <em>až k vašim dveřím</em></h1>
+          <p>Těsto zrající 48 hodin, rajčata San Marzano a mozzarella fior di latte. Vyberte si pizzu, upravte ingredience podle chuti a my ji do 45 minut doručíme horkou až domů.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#nabidka">Prohlédnout nabídku</a>
+            <a class="btn btn--ghost" href="o-nas.html#doruceni">Jak doručujeme</a>
+          </div>
+        </div>
+        <div class="hero__image">
+          <img src="img/pizza-margherita.svg" alt="Pizza Margherita s mozzarellou a bazalkou" width="400" height="400">
+          <p class="hero__sticker"><span><strong>-20 %</strong> s kódem PIZZA20</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- výhody pizzerie -->
+    <section class="section section--sand" aria-labelledby="proc-title">
+      <div class="container">
+        <h2 id="proc-title" class="visually-hidden">Proč PizzaHouse</h2>
+        <ul class="usp-list">
+          <li><span class="usp-num" aria-hidden="true">90 s</span><span><strong>Pec na dřevo</strong><small>Tolik trvá upéct jednu pizzu</small></span></li>
+          <li><span class="usp-num" aria-hidden="true">45</span><span><strong>Minut na doručení</strong><small>Po celých Pardubicích</small></span></li>
+          <li><span class="usp-num" aria-hidden="true">48 h</span><span><strong>Zrání těsta</strong><small>Lehké a dobře stravitelné</small></span></li>
+          <li><span class="usp-num" aria-hidden="true">8</span><span><strong>Přísad navíc</strong><small>Upravte si pizzu podle sebe</small></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- nabídka pizzy -->
+    <section class="section" id="nabidka" aria-labelledby="nabidka-title">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow">Naše menu</span>
+          <h2 id="nabidka-title">Nabídka pizzy</h2>
+          <p>Základní velikost je 32 cm. Po kliknutí na pizzu si zvolíte velikost, můžete odebrat ingredience nebo přidat něco navíc.</p>
+        </header>
+
+        <!-- filtr: tlačítka mají data-filter, karty data-category (řeší JS) -->
+        <ul class="filters" aria-label="Filtr kategorií">
+          <li><button type="button" data-filter="vse" aria-pressed="true">Vše</button></li>
+          <li><button type="button" data-filter="klasicke" aria-pressed="false">Klasické</button></li>
+          <li><button type="button" data-filter="masove" aria-pressed="false">Masové</button></li>
+          <li><button type="button" data-filter="vegetarianske" aria-pressed="false">Vegetariánské</button></li>
+          <li><button type="button" data-filter="palive" aria-pressed="false">Pálivé</button></li>
+        </ul>
+
+        <!-- karty pizz: celá karta je odkaz na detail.html?pizza=... -->
+        <ul class="pizza-grid">
+          <li data-category="klasicke vegetarianske">
+            <article class="pizza-card">
+              <span class="badge">Bestseller</span>
+              <img class="pizza-card__img" src="img/pizza-margherita.svg" alt="" width="400" height="400" loading="lazy">
+              <h3><a href="detail.html?pizza=margherita">Margherita</a></h3>
+              <p class="pizza-card__meta">32 cm · 650 g</p>
+              <p>Rajčatová omáčka San Marzano, mozzarella fior di latte, čerstvá bazalka, olivový olej.</p>
+              <div class="pizza-card__foot">
+                <data class="price" value="169">169 Kč</data>
+                <span class="btn btn--primary btn--small" aria-hidden="true">Vybrat</span>
+              </div>
+            </article>
+          </li>
+          <li data-category="klasicke masove">
+            <article class="pizza-card">
+              <img class="pizza-card__img" src="img/pizza-salame.svg" alt="" width="400" height="400" loading="lazy">
+              <h3><a href="detail.html?pizza=salame">Salame</a></h3>
+              <p class="pizza-card__meta">32 cm · 700 g</p>
+              <p>Rajčatová omáčka, mozzarella, italský salám Milano, oregano.</p>
+              <div class="pizza-card__foot">
+                <data class="price" value="199">199 Kč</data>
+                <span class="btn btn--primary btn--small" aria-hidden="true">Vybrat</span>
+              </div>
+            </article>
+          </li>
+          <li data-category="klasicke masove">
+            <article class="pizza-card">
+              <img class="pizza-card__img" src="img/pizza-prosciutto.svg" alt="" width="400" height="400" loading="lazy">
+              <h3><a href="detail.html?pizza=prosciutto">Prosciutto e funghi</a></h3>
+              <p class="pizza-card__meta">32 cm · 720 g</p>
+              <p>Rajčatová omáčka, mozzarella, dušená šunka, žampiony.</p>
+              <div class="pizza-card__foot">
+                <data class="price" value="209">209 Kč</data>
+                <span class="btn btn--primary btn--small" aria-hidden="true">Vybrat</span>
+              </div>
+            </article>
+          </li>
+          <li data-category="vegetarianske">
+            <article class="pizza-card">
+              <span class="badge badge--green">Vegetariánská</span>
+              <img class="pizza-card__img" src="img/pizza-quattro-formaggi.svg" alt="" width="400" height="400" loading="lazy">
+              <h3><a href="detail.html?pizza=quattro-formaggi">Quattro formaggi</a></h3>
+              <p class="pizza-card__meta">32 cm · 680 g</p>
+              <p>Smetanový základ, mozzarella, gorgonzola, parmazán, eidam.</p>
+              <div class="pizza-card__foot">
+                <data class="price" value="219">219 Kč</data>
+                <span class="btn btn--primary btn--small" aria-hidden="true">Vybrat</span>
+              </div>
+            </article>
+          </li>
+          <li data-category="masove">
+            <article class="pizza-card">
+              <img class="pizza-card__img" src="img/pizza-hawai.svg" alt="" width="400" height="400" loading="lazy">
+              <h3><a href="detail.html?pizza=hawai">Hawai</a></h3>
+              <p class="pizza-card__meta">32 cm · 720 g</p>
+              <p>Rajčatová omáčka, mozzarella, dušená šunka, ananas.</p>
+              <div class="pizza-card__foot">
+                <data class="price" value="199">199 Kč</data>
+                <span class="btn btn--primary btn--small" aria-hidden="true">Vybrat</span>
+              </div>
+            </article>
+          </li>
+          <li data-category="klasicke vegetarianske">
+            <article class="pizza-card">
+              <span class="badge badge--green">Vegetariánská</span>
+              <img class="pizza-card__img" src="img/pizza-funghi.svg" alt="" width="400" height="400" loading="lazy">
+              <h3><a href="detail.html?pizza=funghi">Funghi</a></h3>
+              <p class="pizza-card__meta">32 cm · 670 g</p>
+              <p>Rajčatová omáčka, mozzarella, žampiony, bazalka, česnekový olej.</p>
+              <div class="pizza-card__foot">
+                <data class="price" value="185">185 Kč</data>
+                <span class="btn btn--primary btn--small" aria-hidden="true">Vybrat</span>
+              </div>
+            </article>
+          </li>
+          <li data-category="masove palive">
+            <article class="pizza-card">
+              <span class="badge badge--red">Pálivá</span>
+              <img class="pizza-card__img" src="img/pizza-diavola.svg" alt="" width="400" height="400" loading="lazy">
+              <h3><a href="detail.html?pizza=diavola">Diavola</a></h3>
+              <p class="pizza-card__meta">32 cm · 700 g</p>
+              <p>Rajčatová omáčka, mozzarella, pikantní salám spianata, čerstvé chilli.</p>
+              <div class="pizza-card__foot">
+                <data class="price" value="215">215 Kč</data>
+                <span class="btn btn--primary btn--small" aria-hidden="true">Vybrat</span>
+              </div>
+            </article>
+          </li>
+          <li data-category="vegetarianske">
+            <article class="pizza-card">
+              <span class="badge badge--green">Vegetariánská</span>
+              <img class="pizza-card__img" src="img/pizza-vegetariana.svg" alt="" width="400" height="400" loading="lazy">
+              <h3><a href="detail.html?pizza=vegetariana">Vegetariana</a></h3>
+              <p class="pizza-card__meta">32 cm · 740 g</p>
+              <p>Rajčatová omáčka, mozzarella, paprika, rajčata, červená cibule, olivy.</p>
+              <div class="pizza-card__foot">
+                <data class="price" value="195">195 Kč</data>
+                <span class="btn btn--primary btn--small" aria-hidden="true">Vybrat</span>
+              </div>
+            </article>
+          </li>
+        </ul>
+        <p class="filter-empty" hidden>V této kategorii zatím nemáme žádnou pizzu.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PATIČKA ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="40" height="40"><span>Pizza<em>House</em></span></a>
+          <p>Neapolská pizza z pece na dřevo s rozvozem po Pardubicích a okolí.</p>
+        </div>
+        <nav aria-label="Odkazy v patičce">
+          <h2>Navigace</h2>
+          <ul>
+            <li><a href="index.html">Nabídka</a></li>
+            <li><a href="kosik.html">Košík</a></li>
+            <li><a href="o-nas.html">O nás</a></li>
+            <li><a href="o-nas.html#doruceni">Doručení</a></li>
+          </ul>
+        </nav>
+        <section>
+          <h2>Otevírací doba</h2>
+          <ul>
+            <li>Po–Čt: 11:00–22:00</li>
+            <li>Pá–So: 11:00–23:00</li>
+            <li>Ne: 12:00–21:00</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Kontakt</h2>
+          <address>
+            Třída Míru 123<br>
+            530 02 Pardubice<br>
+            <a href="tel:+420466123456">+420 466 123 456</a><br>
+            <a href="mailto:objednavky@pizzahouse.cz">objednavky@pizzahouse.cz</a>
+          </address>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 PizzaHouse · Semestrální práce – frontend webové aplikace</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

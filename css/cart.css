@@ -1,0 +1,156 @@
+/* Stránka Košík (kosik.html): kroky, tabulka, souhrn, objednávka, potvrzení */
+
+.steps { display: flex; gap: 0.5rem; margin: 1.5rem 0 2rem; padding: 0; list-style: none; counter-reset: step; overflow-x: auto; }
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem 0.4rem 0.4rem;
+  border-radius: 999px;
+  background: var(--c-white);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  counter-increment: step;
+}
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--c-line);
+}
+.steps li[aria-current="step"] { background: var(--c-text); color: var(--c-white); }
+.steps li[aria-current="step"]::before { background: var(--c-red); }
+
+.cart-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-bottom: 3.5rem; }
+
+/* bílé panely */
+.cart-summary, .checkout, .cart-empty, .confirmation {
+  padding: 1.5rem;
+  border-radius: var(--radius-l);
+  background: var(--c-white);
+  box-shadow: var(--shadow-m);
+}
+.checkout { box-shadow: var(--shadow-s); }
+
+/* tabulka – na mobilu jako karty */
+.cart-table { display: block; width: 100%; border-collapse: collapse; }
+.cart-table tbody { display: block; }
+.cart-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cart-table tr {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius-m);
+  background: var(--c-white);
+  box-shadow: var(--shadow-s);
+}
+.cart-table td { display: block; padding: 0; }
+/* popisek sloupce z atributu data-label (na mobilu není vidět záhlaví tabulky) */
+.cart-table td[data-label]::before { content: attr(data-label) ": "; color: var(--c-muted); font-size: 0.85rem; }
+.cart-item__img { grid-row: span 4; }
+.cart-item__name { font: 700 1.15rem var(--ff-head); }
+.cart-item__name a { color: inherit; text-decoration: none; }
+.cart-item__extras { display: block; color: var(--c-muted); font-size: 0.85rem; }
+
+.qty, .promo input {
+  padding: 0.35rem 0.5rem;
+  border: 2px solid var(--c-line);
+  border-radius: var(--radius-s);
+  font: inherit;
+}
+.qty { width: 4.5rem; }
+
+.link-remove {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-red);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* souhrn */
+.cart-summary { align-self: start; }
+.cart-summary dl { margin: 0 0 1rem; }
+.cart-summary dl div, .confirmation__list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed var(--c-line);
+}
+.cart-summary dd { margin: 0; font-weight: 600; white-space: nowrap; }
+.cart-summary .total { border-bottom: 0; font-size: 1.2rem; }
+.cart-summary .total dd { color: var(--c-red); font: 700 1.6rem var(--ff-head); }
+
+.promo { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.promo input { flex: 1; min-width: 0; }
+.promo-msg { margin: -0.5rem 0 0.5rem; font-size: 0.9rem; font-weight: 600; }
+.promo-msg.is-ok { color: var(--c-green); }
+.promo-msg.is-error { color: var(--c-red); }
+
+/* objednávkový formulář */
+.check { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 1rem; font-size: 0.95rem; }
+.check input { width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; accent-color: var(--c-green); }
+.check + .field__error { display: block; margin: -0.6rem 0 1rem; }
+
+.form-msg {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-s);
+  background: #fde8e4;
+  color: var(--c-red-dark);
+  font-weight: 600;
+}
+.form-msg:empty, .promo-msg:empty { display: none; }
+
+/* prázdný košík a potvrzení */
+.cart-empty, .confirmation { max-width: 36rem; margin: 0 auto 4rem; padding-block: 2.5rem; text-align: center; }
+.confirmation { scroll-margin-top: 6rem; }
+.confirmation__icon {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  background: var(--c-green);
+  color: var(--c-white);
+}
+.confirmation__icon svg { width: 2.2rem; }
+.confirmation__list { margin: 1.5rem 0; text-align: left; }
+.confirmation__list dt { color: var(--c-muted); }
+.confirmation__list dd { margin: 0; font-weight: 700; text-align: right; }
+
+@media (min-width: 768px) {
+  /* klasická tabulka */
+  .cart-table { display: table; }
+  .cart-table thead { position: static; width: auto; height: auto; clip-path: none; }
+  .cart-table tbody { display: table-row-group; }
+  .cart-table tr { display: table-row; background: none; box-shadow: none; }
+  .cart-table th, .cart-table td {
+    display: table-cell;
+    padding: 1rem 0.75rem;
+    border-bottom: 1px solid var(--c-line);
+    text-align: left;
+    vertical-align: middle;
+  }
+  .cart-table thead th { color: var(--c-muted); font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  .cart-table td[data-label]::before { content: none; }
+  .cart-item__img { width: 6rem; }
+}
+
+@media (min-width: 1024px) {
+  .cart-layout { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; }
+  .cart-items, .checkout { grid-column: 1; }
+  .checkout { padding: 2rem; }
+  /* souhrn vpravo, přes oba řádky gridu */
+  .cart-summary { position: sticky; top: calc(var(--header-h) + 1rem); grid-column: 2; grid-row: 1 / span 2; }
+}

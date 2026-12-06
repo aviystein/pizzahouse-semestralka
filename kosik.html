@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nákupní košík | PizzaHouse</title>
+  <meta name="description" content="Nákupní košík PizzaHouse – zkontrolujte objednávku, zvolte způsob doručení a platby.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <!-- písma z Google Fonts: Inter (text) a Playfair Display (nadpisy) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;display=swap">
+  <!-- vlastní styly: společné + styly konkrétní stránky -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <!-- defer = skript se spustí až po načtení HTML -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- odkaz pro ovládání klávesnicí, viditelný jen po stisku Tab -->
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+  <!-- ===== HLAVIČKA ===== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="" width="40" height="40">
+        <span>Pizza<em>House</em></span>
+      </a>
+      <nav class="main-nav" aria-label="Hlavní navigace">
+        <ul>
+          <li><a href="index.html">Nabídka</a></li>
+          <li><a href="o-nas.html">O nás</a></li>
+          <li><a href="o-nas.html#doruceni">Doručení</a></li>
+          <li><a href="o-nas.html#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+      <!-- počet kusů v košíku doplní JS -->
+      <a class="cart-link" href="kosik.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2M10 21h.01M17 21h.01"/></svg>
+        Košík <span class="cart-link__count"><span data-cart-count>0</span><span class="visually-hidden"> ks</span></span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===== HLAVNÍ OBSAH ===== -->
+  <main id="obsah" class="container">
+    <nav class="breadcrumb" aria-label="Drobečková navigace">
+      <ol>
+        <li><a href="index.html">Úvod</a></li>
+        <li aria-current="page">Košík</li>
+      </ol>
+    </nav>
+
+    <h1>Nákupní košík</h1>
+
+    <!-- kroky objednávky -->
+    <ol class="steps" aria-label="Kroky objednávky">
+      <li aria-current="step">Košík a doručení</li>
+      <li>Potvrzení</li>
+    </ol>
+
+    <!-- zobrazí se, když je košík prázdný -->
+    <div class="cart-empty" id="cart-empty" hidden>
+      <h2>Košík je zatím prázdný</h2>
+      <p>Vyberte si z naší nabídky, pizza je u vás do 45 minut.</p>
+      <a class="btn btn--primary" href="index.html#nabidka">Přejít na nabídku</a>
+    </div>
+
+    <div class="cart-layout" id="cart-layout">
+      <section class="cart-items" aria-labelledby="polozky-title">
+        <h2 id="polozky-title" class="visually-hidden">Položky v košíku</h2>
+        <table class="cart-table">
+          <caption class="visually-hidden">Seznam objednaných pizz s cenou a množstvím</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Obrázek</span></th>
+              <th scope="col">Pizza</th>
+              <th scope="col">Cena/ks</th>
+              <th scope="col">Počet</th>
+              <th scope="col">Celkem</th>
+              <th scope="col"><span class="visually-hidden">Akce</span></th>
+            </tr>
+          </thead>
+          <!-- řádky se vykreslí z localStorage v JS -->
+          <tbody id="cart-body">
+          </tbody>
+        </table>
+        <p><a href="index.html#nabidka">← Pokračovat v nákupu</a></p>
+      </section>
+
+      <!-- souhrn ceny a slevový kód (PIZZA20) -->
+      <aside class="cart-summary" aria-labelledby="souhrn-title">
+        <h2 id="souhrn-title">Souhrn objednávky</h2>
+        <dl>
+          <div><dt>Mezisoučet</dt><dd id="sum-subtotal">0 Kč</dd></div>
+          <div id="sum-discount-row" hidden><dt>Sleva (PIZZA20)</dt><dd id="sum-discount">0 Kč</dd></div>
+          <div><dt>Doručení</dt><dd id="sum-delivery">0 Kč</dd></div>
+          <div class="total"><dt>Celkem</dt><dd id="sum-total">0 Kč</dd></div>
+        </dl>
+        <form class="promo" id="promo-form" action="kosik.html" method="get" novalidate>
+          <label class="visually-hidden" for="kupon">Slevový kód</label>
+          <input type="text" id="kupon" name="kupon" placeholder="Slevový kód" autocomplete="off">
+          <button type="submit" class="btn btn--ghost btn--small">Uplatnit</button>
+        </form>
+        <p class="promo-msg" id="promo-msg" role="status"></p>
+        <p class="note">Doprava zdarma při objednávce nad 300 Kč, jinak 49 Kč. Odhadovaný čas doručení: <strong>35–45 minut</strong>.</p>
+      </aside>
+
+      <!-- objednávkový formulář, novalidate = chyby zobrazuje náš JS místo prohlížeče -->
+      <form class="checkout" id="checkout" action="kosik.html" method="post" novalidate>
+        <h2>Doručení a platba</h2>
+
+        <fieldset>
+          <legend>Způsob převzetí</legend>
+          <div class="choice-grid">
+            <div class="choice">
+              <input type="radio" id="dor-kuryr" name="doruceni" value="kuryr" checked>
+              <label for="dor-kuryr">Rozvoz kurýrem<small>nad 300 Kč zdarma, jinak 49 Kč</small></label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="dor-osobne" name="doruceni" value="osobne">
+              <label for="dor-osobne">Osobní odběr<small>Třída Míru 123, zdarma</small></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Kontaktní údaje</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="jmeno">Jméno a příjmení *</label>
+              <input type="text" id="jmeno" name="jmeno" autocomplete="name" required minlength="3" aria-describedby="jmeno-err">
+              <span class="field__error" id="jmeno-err"></span>
+            </div>
+            <div class="field">
+              <label for="telefon">Telefon *</label>
+              <input type="tel" id="telefon" name="telefon" autocomplete="tel" placeholder="+420 777 123 456" required pattern="(\+420)? ?[0-9]{3} ?[0-9]{3} ?[0-9]{3}" aria-describedby="telefon-err">
+              <span class="field__error" id="telefon-err"></span>
+            </div>
+            <div class="field field--full">
+              <label for="email">E-mail *</label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-err">
+              <span class="field__error" id="email-err"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- při osobním odběru se adresa skryje -->
+        <fieldset id="adresa">
+          <legend>Adresa doručení</legend>
+          <div class="form-grid">
+            <div class="field field--full">
+              <label for="ulice">Ulice a číslo popisné *</label>
+              <input type="text" id="ulice" name="ulice" autocomplete="street-address" required pattern=".*[0-9].*" aria-describedby="ulice-err">
+              <span class="field__error" id="ulice-err"></span>
+            </div>
+            <div class="field">
+              <label for="mesto">Město *</label>
+              <input type="text" id="mesto" name="mesto" autocomplete="address-level2" value="Pardubice" required aria-describedby="mesto-err">
+              <span class="field__error" id="mesto-err"></span>
+            </div>
+            <div class="field">
+              <label for="psc">PSČ *</label>
+              <input type="text" id="psc" name="psc" autocomplete="postal-code" inputmode="numeric" placeholder="530 02" required pattern="[0-9]{3} ?[0-9]{2}" aria-describedby="psc-err">
+              <span class="field__error" id="psc-err"></span>
+            </div>
+            <div class="field">
+              <label for="cas">Čas doručení</label>
+              <select id="cas" name="cas">
+                <option value="Co nejdříve">Co nejdříve</option>
+                <option value="18:00–18:30">18:00–18:30</option>
+                <option value="18:30–19:00">18:30–19:00</option>
+                <option value="19:00–19:30">19:00–19:30</option>
+                <option value="19:30–20:00">19:30–20:00</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="patro">Patro / zvonek</label>
+              <input type="text" id="patro" name="patro">
+            </div>
+            <div class="field field--full">
+              <label for="pozn-kuryr">Poznámka pro kurýra</label>
+              <textarea id="pozn-kuryr" name="poznamka" maxlength="200"></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Platba</legend>
+          <div class="choice-grid">
+            <div class="choice">
+              <input type="radio" id="pl-karta" name="platba" value="Kartou online" checked>
+              <label for="pl-karta">Kartou online<small>Visa, Mastercard</small></label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="pl-hotove" name="platba" value="Hotově při převzetí">
+              <label for="pl-hotove">Hotově<small>při převzetí</small></label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="pl-terminal" name="platba" value="Kartou kurýrovi">
+              <label for="pl-terminal">Kartou kurýrovi<small>platební terminál</small></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="check">
+          <input type="checkbox" id="souhlas" name="souhlas" required aria-describedby="souhlas-err">
+          <label for="souhlas">Souhlasím s obchodními podmínkami a zpracováním osobních údajů. *</label>
+        </div>
+        <span class="field__error" id="souhlas-err"></span>
+
+        <p class="form-msg" id="form-msg" role="alert"></p>
+        <button type="submit" class="btn btn--primary btn--block">Odeslat objednávku · <span id="submit-total">0 Kč</span></button>
+        <p class="note">Pole označená * jsou povinná.</p>
+      </form>
+    </div>
+
+    <!-- potvrzení po odeslání objednávky -->
+    <section class="confirmation" id="confirmation" aria-labelledby="potvrzeni-title" hidden>
+      <div class="confirmation__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <h2 id="potvrzeni-title">Děkujeme, objednávka je odeslaná</h2>
+      <p>Číslo objednávky: <strong id="conf-number">–</strong></p>
+      <dl class="confirmation__list">
+        <div><dt>Jméno</dt><dd id="conf-name">–</dd></div>
+        <div><dt>Převzetí</dt><dd id="conf-delivery">–</dd></div>
+        <div><dt>Platba</dt><dd id="conf-payment">–</dd></div>
+        <div><dt>Celkem</dt><dd id="conf-total">–</dd></div>
+      </dl>
+      <p>Potvrzení jsme poslali na e-mail <strong id="conf-email">–</strong>. Pizza bude hotová za 35–45 minut.</p>
+      <a class="btn btn--primary" href="index.html">Zpět na nabídku</a>
+    </section>
+  </main>
+
+  <!-- ===== PATIČKA ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="40" height="40"><span>Pizza<em>House</em></span></a>
+          <p>Neapolská pizza z pece na dřevo s rozvozem po Pardubicích a okolí.</p>
+        </div>
+        <nav aria-label="Odkazy v patičce">
+          <h2>Navigace</h2>
+          <ul>
+            <li><a href="index.html">Nabídka</a></li>
+            <li><a href="kosik.html">Košík</a></li>
+            <li><a href="o-nas.html">O nás</a></li>
+            <li><a href="o-nas.html#doruceni">Doručení</a></li>
+          </ul>
+        </nav>
+        <section>
+          <h2>Otevírací doba</h2>
+          <ul>
+            <li>Po–Čt: 11:00–22:00</li>
+            <li>Pá–So: 11:00–23:00</li>
+            <li>Ne: 12:00–21:00</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Kontakt</h2>
+          <address>
+            Třída Míru 123<br>
+            530 02 Pardubice<br>
+            <a href="tel:+420466123456">+420 466 123 456</a><br>
+            <a href="mailto:objednavky@pizzahouse.cz">objednavky@pizzahouse.cz</a>
+          </address>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 PizzaHouse · Semestrální práce – frontend webové aplikace</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

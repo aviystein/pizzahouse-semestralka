@@ -1,0 +1,77 @@
+/* Stránka O nás (o-nas.html): příběh, kontakt, doručení */
+
+.page-hero {
+  padding-block: 3rem;
+  background:
+    linear-gradient(120deg, rgb(42 26 18 / 0.92), rgb(158 37 17 / 0.85)),
+    url("../img/pizza-margherita.svg") right -6rem center / 22rem no-repeat,
+    var(--c-text);
+  color: var(--c-white);
+}
+.page-hero p { max-width: 38rem; font-size: 1.1rem; opacity: 0.9; }
+.page-hero .eyebrow { color: var(--c-yellow); }
+
+/* příběh */
+.story { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; }
+.story__img { width: 100%; max-width: 24rem; margin: 0 auto; }
+.story blockquote {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--c-red);
+  border-radius: var(--radius-s);
+  background: var(--c-white);
+  font: italic 1.2rem var(--ff-head);
+}
+.story blockquote p { margin: 0 0 0.4rem; }
+.story cite { color: var(--c-muted); font: normal 0.9rem var(--ff-body); }
+
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 2rem 0 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { color: var(--c-muted); font-size: 0.9rem; }
+/* order: -1 = číslo se zobrazí nad popiskem */
+.stats dd { order: -1; margin: 0; color: var(--c-red); font: 700 2rem var(--ff-head); }
+
+/* bílé karty */
+.stats div, .info-card, .delivery-options li, .map {
+  padding: 1.25rem;
+  border-radius: var(--radius-m);
+  background: var(--c-white);
+  box-shadow: var(--shadow-s);
+}
+.stats div { text-align: center; }
+
+/* kontakt */
+.info-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.info-card { padding: 1.5rem; border-radius: var(--radius-l); }
+.info-card address { font-style: normal; }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.data-table th, .data-table td { padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--c-line); text-align: left; }
+.data-table thead th { color: var(--c-muted); font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; }
+.data-table .is-today { background: var(--c-green-light); font-weight: 700; }
+
+/* doručení */
+.delivery-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.delivery-options { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.delivery-options li { display: flex; gap: 1rem; }
+.delivery-options .usp-num { background: var(--c-sand); color: var(--c-red); }
+.delivery-options h3 { margin-bottom: 0.25rem; font-size: 1.15rem; }
+.delivery-options p { margin: 0; color: var(--c-muted); font-size: 0.95rem; }
+
+.map { margin: 0; padding: 0; overflow: hidden; border-radius: var(--radius-l); }
+.map img { width: 100%; }
+.map figcaption { padding: 0.8rem 1.25rem; color: var(--c-muted); font-size: 0.9rem; }
+
+@media (min-width: 768px) {
+  .page-hero { padding-block: 5rem; background-size: auto, 30rem, auto; background-position: 0 0, right -4rem center, 0 0; }
+  .story { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .info-grid, .delivery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .stats { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 1280px) {
+  .delivery-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+}

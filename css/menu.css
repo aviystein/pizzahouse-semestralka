@@ -1,0 +1,109 @@
+/* Stránka Nabídka (index.html): úvod, výhody, filtr, karty pizz */
+
+.hero {
+  padding-block: 3rem 4rem;
+  background:
+    radial-gradient(circle at 85% 20%, rgb(246 215 126 / 0.45), transparent 40%),
+    radial-gradient(circle at 10% 90%, rgb(47 107 58 / 0.12), transparent 35%);
+}
+.hero__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+.hero__text p { max-width: 34rem; color: var(--c-muted); font-size: 1.1rem; }
+.hero__text h1 em { color: var(--c-red); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.hero__image { position: relative; max-width: 26rem; margin: 0 auto; }
+.hero__sticker {
+  position: absolute;
+  right: 0;
+  bottom: 8%;
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c-green);
+  color: var(--c-white);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  box-shadow: var(--shadow-m);
+}
+.hero__sticker strong { display: block; font: 700 1.6rem var(--ff-head); white-space: nowrap; }
+
+/* výhody */
+.usp-list { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.usp-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-m);
+  background: var(--c-white);
+  box-shadow: var(--shadow-s);
+}
+.usp-list strong { display: block; }
+.usp-list small { color: var(--c-muted); }
+
+/* filtr */
+.filters { display: flex; gap: 0.5rem; margin: 0 0 2rem; padding: 0 0 0.5rem; list-style: none; overflow-x: auto; }
+.filters button {
+  padding: 0.5rem 1.1rem;
+  border: 2px solid var(--c-line);
+  border-radius: 999px;
+  background: var(--c-white);
+  color: var(--c-text);
+  font: 600 1rem/1.4 var(--ff-body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.filters button:hover, .filters button[aria-pressed="true"] {
+  border-color: var(--c-text);
+  background: var(--c-text);
+  color: var(--c-white);
+}
+.filter-empty { padding: 2rem; color: var(--c-muted); text-align: center; }
+
+/* karty pizz – celá karta je odkaz díky ::after na odkazu v nadpisu */
+.pizza-grid { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.pizza-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.25rem;
+  border-radius: var(--radius-l);
+  background: var(--c-white);
+  box-shadow: var(--shadow-s);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+/* při najetí se karta zvedne */
+.pizza-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-m); }
+.pizza-card:hover .btn { background: var(--c-red-dark); }
+.pizza-card__img { width: 75%; margin: -0.25rem auto 0.75rem; }
+.pizza-card .badge { position: absolute; top: 1rem; left: 1rem; }
+.pizza-card h3 { margin-bottom: 0.3rem; }
+.pizza-card h3 a { color: inherit; text-decoration: none; }
+.pizza-card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.pizza-card p { flex-grow: 1; color: var(--c-muted); font-size: 0.95rem; }
+.pizza-card .pizza-card__meta { flex-grow: 0; margin: 0 0 0.6rem; font-size: 0.85rem; }
+.pizza-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+/* počet sloupců karet: 1 → 2 → 3 → 4 */
+@media (min-width: 576px) {
+  .pizza-grid, .usp-list { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 768px) {
+  .hero__inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .hero__image { max-width: none; }
+}
+
+@media (min-width: 1024px) {
+  .hero { padding-block: 5rem 6rem; }
+  .hero__sticker { width: 8rem; }
+  .pizza-grid { grid-template-columns: repeat(3, 1fr); }
+  .usp-list { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 1280px) {
+  .pizza-grid { grid-template-columns: repeat(4, 1fr); }
+}

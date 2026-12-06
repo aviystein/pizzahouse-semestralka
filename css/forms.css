@@ -1,0 +1,62 @@
+/* Formuláře: pole, výběrové dlaždice, chybové hlášky (detail pizzy a košík) */
+
+form fieldset { margin: 0 0 1.5rem; padding: 0; border: 0; }
+form legend { margin-bottom: 0.75rem; font: 700 1.25rem var(--ff-head); }
+form legend small { color: var(--c-muted); font: 400 0.85rem var(--ff-body); }
+
+.field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
+.field label { font-weight: 600; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid var(--c-line);
+  border-radius: var(--radius-s);
+  background: var(--c-white);
+  color: var(--c-text);
+  font: inherit;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--c-green); outline: none; }
+.field textarea { min-height: 6rem; resize: vertical; }
+/* chybně vyplněné pole (nastavuje JS) */
+.field [aria-invalid="true"] { border-color: var(--c-red); background: #fff6f4; }
+.field__error { min-height: 1.2em; color: var(--c-red); font-size: 0.85rem; }
+
+.form-grid { display: grid; gap: 0 1rem; }
+
+/* výběrové dlaždice – skutečný input zůstává přístupný */
+.choice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.6rem; }
+.choice-grid--sizes { grid-template-columns: repeat(3, 1fr); }
+.choice { position: relative; }
+/* input je průhledný přes celou dlaždici, vzhled řeší label */
+.choice input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.choice label {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid var(--c-line);
+  border-radius: var(--radius-m);
+  background: var(--c-white);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.choice small { color: var(--c-muted); }
+.choice input:hover + label { border-color: var(--c-muted); }
+/* zaškrtnutá volba */
+.choice input:checked + label { border-color: var(--c-green); background: var(--c-green-light); }
+.choice input:checked + label::after {
+  content: "✓";
+  position: absolute;
+  top: 0.5rem;
+  right: 0.7rem;
+  color: var(--c-green);
+  font-weight: 700;
+}
+.choice input:focus-visible + label { outline: 3px solid var(--c-red); outline-offset: 2px; }
+.choice--size label { align-items: center; text-align: center; }
+.choice--size strong { font: 700 1.3rem var(--ff-head); }
+
+@media (min-width: 576px) {
+  .form-grid { grid-template-columns: repeat(2, 1fr); }
+  .form-grid .field--full { grid-column: 1 / -1; }
+}

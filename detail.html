@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pizza Margherita | PizzaHouse</title>
+  <meta name="description" content="Detail pizzy z pece na dřevo. Zvolte velikost, upravte ingredience a přidejte pizzu do košíku.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <!-- písma z Google Fonts: Inter (text) a Playfair Display (nadpisy) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;display=swap">
+  <!-- vlastní styly: společné + styly konkrétní stránky -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/detail.css">
+  <!-- defer = skript se spustí až po načtení HTML -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- odkaz pro ovládání klávesnicí, viditelný jen po stisku Tab -->
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+  <!-- ===== HLAVIČKA ===== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="" width="40" height="40">
+        <span>Pizza<em>House</em></span>
+      </a>
+      <nav class="main-nav" aria-label="Hlavní navigace">
+        <ul>
+          <li><a href="index.html">Nabídka</a></li>
+          <li><a href="o-nas.html">O nás</a></li>
+          <li><a href="o-nas.html#doruceni">Doručení</a></li>
+          <li><a href="o-nas.html#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+      <!-- počet kusů v košíku doplní JS -->
+      <a class="cart-link" href="kosik.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2M10 21h.01M17 21h.01"/></svg>
+        Košík <span class="cart-link__count"><span data-cart-count>0</span><span class="visually-hidden"> ks</span></span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===== HLAVNÍ OBSAH ===== -->
+  <main id="obsah" class="container">
+    <!-- drobečková navigace -->
+    <nav class="breadcrumb" aria-label="Drobečková navigace">
+      <ol>
+        <li><a href="index.html">Úvod</a></li>
+        <li><a href="index.html#nabidka">Nabídka pizzy</a></li>
+        <li aria-current="page" data-pizza-name>Margherita</li>
+      </ol>
+    </nav>
+
+    <!-- detail pizzy: název, obrázek, popis a ingredience doplní JS podle ?pizza= v adrese -->
+    <article class="product">
+      <figure class="product__media">
+        <img id="pizza-img" src="img/pizza-margherita.svg" alt="Pizza Margherita" width="400" height="400">
+        <figcaption>Ilustrační obrázek, každá pizza je originál z pece na dřevo.</figcaption>
+      </figure>
+
+      <div class="product__info">
+        <ul class="product__tags" id="pizza-tags">
+          <li><span class="badge">Bestseller</span></li>
+          <li><span class="badge badge--green">Vegetariánská</span></li>
+        </ul>
+        <h1 data-pizza-name>Margherita</h1>
+        <p class="product__lead" id="pizza-desc">Královna všech pizz. Rajčatová omáčka z rajčat San Marzano, krémová mozzarella fior di latte, čerstvá bazalka a kapka extra panenského olivového oleje.</p>
+
+        <dl class="product__facts">
+          <div><dt>Hmotnost</dt><dd id="pizza-weight">650 g</dd></div>
+          <div><dt>Energie</dt><dd id="pizza-kcal">1 720 kcal</dd></div>
+          <div><dt>Příprava</dt><dd>15 min</dd></div>
+        </dl>
+
+        <form class="order-form" id="order-form" action="kosik.html" method="get">
+          <input type="hidden" name="pizza" id="pizza-id" value="margherita">
+
+          <!-- velikost: ceny doplní JS -->
+          <fieldset>
+            <legend>Velikost</legend>
+            <div class="choice-grid choice-grid--sizes">
+              <div class="choice choice--size">
+                <input type="radio" id="size-s" name="velikost" value="26">
+                <label for="size-s"><strong>26 cm</strong><small data-size-price="26">139 Kč</small></label>
+              </div>
+              <div class="choice choice--size">
+                <input type="radio" id="size-m" name="velikost" value="32" checked>
+                <label for="size-m"><strong>32 cm</strong><small data-size-price="32">169 Kč</small></label>
+              </div>
+              <div class="choice choice--size">
+                <input type="radio" id="size-l" name="velikost" value="40">
+                <label for="size-l"><strong>40 cm</strong><small data-size-price="40">229 Kč</small></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Základní ingredience <small>(odškrtnutím odeberete)</small></legend>
+            <!-- seznam se vygeneruje v JS podle zvolené pizzy -->
+            <div class="choice-grid" id="base-list">
+              <div class="choice">
+                <input type="checkbox" id="ing-0" name="zaklad" value="Rajčatová omáčka" checked>
+                <label for="ing-0">Rajčatová omáčka</label>
+              </div>
+              <div class="choice">
+                <input type="checkbox" id="ing-1" name="zaklad" value="Mozzarella" checked>
+                <label for="ing-1">Mozzarella</label>
+              </div>
+              <div class="choice">
+                <input type="checkbox" id="ing-2" name="zaklad" value="Bazalka" checked>
+                <label for="ing-2">Bazalka</label>
+              </div>
+              <div class="choice">
+                <input type="checkbox" id="ing-3" name="zaklad" value="Olivový olej" checked>
+                <label for="ing-3">Olivový olej</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <!-- data-price = příplatek, z něj JS počítá cenu -->
+            <legend>Přidat navíc <small>(za příplatek)</small></legend>
+            <div class="choice-grid">
+              <div class="choice">
+                <input type="checkbox" id="ex-burrata" name="navic" value="Burrata" data-price="59">
+                <label for="ex-burrata">Burrata<small>+ 59 Kč</small></label>
+              </div>
+              <div class="choice">
+                <input type="checkbox" id="ex-prosciutto" name="navic" value="Prosciutto crudo" data-price="49">
+                <label for="ex-prosciutto">Prosciutto crudo<small>+ 49 Kč</small></label>
+              </div>
+              <div class="choice">
+                <input type="checkbox" id="ex-salam" name="navic" value="Salám Milano" data-price="39">
+                <label for="ex-salam">Salám Milano<small>+ 39 Kč</small></label>
+              </div>
+              <div class="choice">
+                <input type="checkbox" id="ex-zampiony" name="navic" value="Žampiony" data-price="25">
+                <label for="ex-zampiony">Žampiony<small>+ 25 Kč</small></label>
+              </div>
+              <div class="choice">
+                <input type="checkbox" id="ex-olivy" name="navic" value="Olivy" data-price="25">
+                <label for="ex-olivy">Olivy<small>+ 25 Kč</small></label>
+              </div>
+              <div class="choice">
+                <input type="checkbox" id="ex-chilli" name="navic" value="Čerstvé chilli" data-price="15">
+                <label for="ex-chilli">Čerstvé chilli<small>+ 15 Kč</small></label>
+              </div>
+              <div class="choice">
+                <input type="checkbox" id="ex-rukola" name="navic" value="Rukola" data-price="20">
+                <label for="ex-rukola">Rukola<small>+ 20 Kč</small></label>
+              </div>
+              <div class="choice">
+                <input type="checkbox" id="ex-parmazan" name="navic" value="Parmazán" data-price="35">
+                <label for="ex-parmazan">Parmazán<small>+ 35 Kč</small></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="poznamka">Poznámka pro pizzaiola</label>
+            <textarea id="poznamka" name="poznamka" maxlength="200" placeholder="Např. dobře propečené, nekrájet…"></textarea>
+          </div>
+
+          <!-- počet, cena celkem a tlačítko do košíku -->
+          <div class="order-bar">
+            <div class="field">
+              <label for="mnozstvi">Počet</label>
+              <input type="number" id="mnozstvi" name="mnozstvi" value="1" min="1" max="20" required>
+            </div>
+            <p class="order-bar__total">
+              <small>Cena celkem</small>
+              <output class="price" id="total-price" for="mnozstvi">169 Kč</output>
+            </p>
+            <button type="submit" class="btn btn--primary">Přidat do košíku</button>
+          </div>
+          <!-- hláška po přidání do košíku -->
+          <p class="toast" id="toast" role="status" hidden>
+            Pizza byla přidána do košíku. <a href="kosik.html">Přejít do košíku</a>
+          </p>
+        </form>
+
+        <aside class="allergens" aria-label="Alergeny">
+          <p><strong>Alergeny:</strong> <span id="pizza-allergens">1 – lepek (pšenice), 7 – mléko.</span></p>
+          <p>Na přání upečeme i bezlepkové těsto. Napište nám to do poznámky.</p>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <!-- ===== PATIČKA ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="40" height="40"><span>Pizza<em>House</em></span></a>
+          <p>Neapolská pizza z pece na dřevo s rozvozem po Pardubicích a okolí.</p>
+        </div>
+        <nav aria-label="Odkazy v patičce">
+          <h2>Navigace</h2>
+          <ul>
+            <li><a href="index.html">Nabídka</a></li>
+            <li><a href="kosik.html">Košík</a></li>
+            <li><a href="o-nas.html">O nás</a></li>
+            <li><a href="o-nas.html#doruceni">Doručení</a></li>
+          </ul>
+        </nav>
+        <section>
+          <h2>Otevírací doba</h2>
+          <ul>
+            <li>Po–Čt: 11:00–22:00</li>
+            <li>Pá–So: 11:00–23:00</li>
+            <li>Ne: 12:00–21:00</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Kontakt</h2>
+          <address>
+            Třída Míru 123<br>
+            530 02 Pardubice<br>
+            <a href="tel:+420466123456">+420 466 123 456</a><br>
+            <a href="mailto:objednavky@pizzahouse.cz">objednavky@pizzahouse.cz</a>
+          </address>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 PizzaHouse · Semestrální práce – frontend webové aplikace</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

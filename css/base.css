@@ -1,0 +1,172 @@
+/* Základ: proměnné, reset, typografie, společné prvky (všechny stránky) */
+
+/* barvy, písma a další hodnoty používané ve všech souborech */
+:root {
+  --c-red: #c8361d;
+  --c-red-dark: #9e2511;
+  --c-green: #2f6b3a;
+  --c-green-light: #e4efe2;
+  --c-cream: #fbf5ec;
+  --c-sand: #f3e7d3;
+  --c-white: #fff;
+  --c-text: #2a1a12;
+  --c-muted: #6e5a4c;
+  --c-line: #e6d8c3;
+  --c-yellow: #f6d77e;
+  --ff-head: "Playfair Display", Georgia, serif;
+  --ff-body: "Inter", "Segoe UI", Arial, sans-serif;
+  --radius-s: 0.5rem;
+  --radius-m: 1rem;
+  --radius-l: 1.75rem;
+  --shadow-s: 0 2px 6px rgb(42 26 18 / 0.08);
+  --shadow-m: 0 12px 30px rgb(42 26 18 / 0.12);
+  --header-h: 4.5rem;
+}
+
+/* reset */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 1rem/1.6 var(--ff-body);
+  color: var(--c-text);
+  background: var(--c-cream);
+}
+
+img, svg { display: block; max-width: 100%; height: auto; }
+
+/* typografie – clamp() = velikost písma roste se šířkou okna */
+h1, h2, h3 { margin: 0 0 0.6em; font-family: var(--ff-head); line-height: 1.15; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.8rem); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+h3 { font-size: 1.3rem; }
+p { margin: 0 0 1em; }
+
+a { color: var(--c-red); }
+a:hover { color: var(--c-red-dark); }
+:focus-visible { outline: 3px solid var(--c-red); outline-offset: 3px; }
+
+/* atribut hidden musí skrýt prvek i když má display: grid/flex */
+[hidden] { display: none !important; }
+
+/* obsah max. 76rem široký, na mobilu 1rem okraje */
+.container { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+
+/* text jen pro čtečky obrazovky */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-s);
+  background: var(--c-text);
+  color: var(--c-white);
+}
+.skip-link:focus { top: 1rem; color: var(--c-white); }
+
+/* tlačítka */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.6rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: 600 1rem/1.2 var(--ff-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--primary { background: var(--c-red); color: var(--c-white); box-shadow: 0 8px 18px rgb(200 54 29 / 0.3); }
+.btn--primary:hover { background: var(--c-red-dark); color: var(--c-white); }
+.btn--ghost { border-color: var(--c-text); background: none; color: var(--c-text); }
+.btn--ghost:hover { background: var(--c-text); color: var(--c-white); }
+.btn--small { padding: 0.5rem 1.1rem; font-size: 0.9rem; }
+.btn--block { width: 100%; }
+
+/* štítky, čísla, ceny */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--c-yellow);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge--green { background: var(--c-green); color: var(--c-white); }
+.badge--red { background: var(--c-red); color: var(--c-white); }
+
+.eyebrow {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--c-red);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.usp-num {
+  display: grid;
+  place-items: center;
+  flex: 0 0 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: var(--c-green-light);
+  color: var(--c-green);
+  font: 700 1.05rem var(--ff-head);
+  white-space: nowrap;
+}
+
+.price { font: 700 1.4rem var(--ff-head); }
+.note { margin: 1rem 0 0; color: var(--c-muted); font-size: 0.85rem; }
+
+/* sekce */
+.section { padding-block: 3.5rem; }
+.section--sand { background: var(--c-sand); }
+.section__head { max-width: 40rem; margin-bottom: 2rem; }
+.section__head p { color: var(--c-muted); }
+
+/* drobečková navigace */
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 1.5rem 0 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+.breadcrumb li + li::before { content: "›"; margin-right: 0.4rem; color: var(--c-muted); }
+.breadcrumb a { color: var(--c-muted); }
+
+@media (min-width: 768px) {
+  .section { padding-block: 5rem; }
+}
+
+@media (min-width: 1280px) {
+  body { font-size: 1.0625rem; }
+}
+
+/* uživatel si v systému vypnul animace */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+@media print {
+  .site-header, .site-footer, .btn, .skip-link { display: none; }
+  body { background: #fff; }
+}
